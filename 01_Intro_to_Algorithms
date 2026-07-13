@@ -1,0 +1,49 @@
+Introduction to Algorithms
+
+Core Premise
+
+The video establishes the foundational definition of an algorithm, contrasts it structurally with an executable program, and outlines the five strict criteria every valid algorithm must satisfy.
+
+Key Concepts
+
+Big-O analysis measures runtime growth relative to input scale, isolating the algorithm's efficiency from raw hardware speed variations.
+
+Algorithms are theoretical, platform-agnostic design models.
+
+Programs are concrete, platform-dependent implementations.
+
+Algorithms are evaluated using a priori analysis (theoretical complexity), whereas programs are measured via a posteriori analysis (physical telemetry).
+
+A valid algorithm strictly requires Input, Output, Definiteness, Finiteness, and Effectiveness.
+
+Detailed Breakdown
+
+Algorithm vs. Program
+The core distinction lies in conceptualization versus execution.
+
+Design Phase vs. Implementation: Algorithms are written during the design phase using plain English and mathematical notation. Programs require strict adherence to a specific programming language's syntax (e.g., Python, C).
+
+Agnosticism vs. Dependency: Because algorithms are theoretical constructs, they are entirely independent of hardware architectures and operating systems. Programs are bound to the limitations and specifics of the hardware/OS running them.
+
+A Priori vs. A Posteriori Analysis:
+
+A priori (Prior Analysis): Evaluates an algorithm theoretically. It defines time and space as abstract mathematical functions without executing a single line of code.
+
+A posteriori (Posterior Analysis): Evaluates a program empirically. It calculates exact execution time (e.g., in milliseconds) and physical memory consumption (e.g., in bytes) on actual hardware.
+
+Characteristics of a Valid Algorithm
+For a procedure to be formally classified as an algorithm, it must fulfill five absolute conditions:
+
+Input: It must accept exactly zero or more well-defined inputs.
+
+Output: It must produce at least one output.
+
+Definiteness: Every instruction must have exactly one precise, unambiguous meaning.
+
+Finiteness: The procedure must guarantee termination at some point (explicitly avoiding unhandled infinite structures like a while(True) loop without an exit condition).
+
+Effectiveness: Every defined step must be actionable, logically necessary, and devoid of dead, redundant, or unused statements.
+
+Conclusions
+
+An algorithm is a formal, platform-independent logical construct evaluated entirely on theoretical scaling; grasping its a priori time and space characteristics is a non-negotiable prerequisite to writing actual code.
