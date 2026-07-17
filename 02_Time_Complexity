@@ -1,3 +1,5 @@
+How to Find Time Complexity of ANY Algorithm (Step-by-Step Method) Part 1
+
 Core Premise
 The video demonstrates a step-by-step mathematical method for deriving the exact time complexity of code using Big-O notation by counting individual statement executions rather than relying on memorization.
 
