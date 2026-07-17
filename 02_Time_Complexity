@@ -1,0 +1,69 @@
+Core Premise
+The video demonstrates a step-by-step mathematical method for deriving the exact time complexity of code using Big-O notation by counting individual statement executions rather than relying on memorization.
+
+Key Concepts
+Execution Counting: Time complexity is calculated by tracking exactly how many times each line of code (initializations, condition checks, increments, and inner statements) runs relative to an input size N.
+
+Condition Check Overhead: Loop condition checks always run one more time (N + 1) than the statements inside the loop (N), because the condition must be evaluated one final time to terminate the loop.
+
+Nested Multiplication: When loops are nested, the execution counts of the inner loop's components are multiplied by the number of times the outer loop executes its block (N).
+
+Big-O Derivation: Once an exact polynomial function f(n) is derived from the execution counts, Big-O notation is determined by extracting the variable with the highest degree and dropping all coefficients and lower-order terms.
+
+Detailed Breakdown
+Single Loop Analysis
+Structure: A standard for (i = 0; i < N; i++) loop containing a basic statement.
+
+Execution Counts:
+
+Initialization (i = 0): Executes 1 time.
+
+Increment (i++): Executes N times.
+
+Condition Check (i < N): Executes N + 1 times.
+
+Inner Statement: Executes N times.
+
+Function Formulation: Summing the execution of the loop components and the inner statements yields a linear polynomial function: f(n) = 2n + 1.
+
+Nested Loop Analysis
+Structure: Two nested for loops, both running from 0 to N.
+
+Execution Counts:
+
+Outer loop condition checks: N + 1 times.
+
+Inner loop condition checks: (N + 1) * N times.
+
+Inner Statement: N * N times.
+
+Function Formulation: Summing these operations yields a quadratic polynomial function: f(n) = 2n² + 2n + 1.
+
+Triple Nested Loop Analysis
+Structure: Three nested for loops, all running to N.
+
+Execution Counts:
+
+The innermost statements execute N * N * N times.
+
+Inner loop conditions scale multiplicatively by N for each level of nesting.
+
+Function Formulation: The total execution count forms a cubic polynomial function: f(n) = 2n³ + 2n² + 2n + 1.
+
+Big-O Extraction Rules
+Once the raw execution function f(n) is calculated, the actual Time Complexity is isolated:
+
+Identify the term with the highest mathematical degree (e.g., n² out of 2n² + 2n + 1).
+
+Drop the constants, coefficients, and all lower-degree terms.
+
+Wrap the remaining highest-degree variable in Big-O notation.
+
+f(n) = 2n + 1 → O(n)
+
+f(n) = 2n² + 2n + 1 → O(n²)
+
+f(n) = 2n³ + 2n² + 2n + 1 → O(n³)
+
+Conclusions
+Memorizing algorithmic time complexities is unnecessary; any algorithm's complexity can be independently derived by mapping execution frequencies to a polynomial equation and isolating the highest-order term.
