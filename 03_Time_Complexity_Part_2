@@ -1,0 +1,28 @@
+How to Find Time Complexity of ANY Algorithm (Step-by-Step Method) Part 2
+
+Core Premise
+A step-by-step mathematical demonstration of how to trace variable states across iterations to calculate the asymptotic time complexity (Big-O) of iterative algorithms, including standard, stepped, and non-linearly dependent loops.
+
+Key Concepts
+Asymptotic Simplification: Big-O notation mandates dropping all constants, coefficients, and lower-degree terms to isolate the dominant growth factor.
+Directional Invariance: Iterating backward yields the same time complexity as iterating forward.
+Constant Step Scaling: Loops incrementing or decrementing by any constant step size $C$ run $N/C$ times, which simplifies to $O(N)$.
+Arithmetic Progression Conditions: Loop bounds governed by an accumulating sum of iterative counters result in fractional power complexities, such as $O(\sqrt{N})$.
+
+Detailed Breakdown
+Standard and Reverse Linear Loops
+Standard Traversal: A loop initializing at $0$ and incrementing by $1$ up to $N$ executes its inner statements exactly $N$ times. The condition is checked $N+1$ times, and the initialization occurs once. The polynomial $f(n) = 2N + 1$ simplifies asymptotically to $O(N)$.
+Reverse Traversal: A loop starting at $N$ and decrementing by $1$ down to $1$ exhibits the exact same computational footprint as a forward loop. The time complexity remains $O(N)$.
+
+Loops with Constant Increments
+Fractional Iterations: If a loop increments by a constant $C$ (e.g., $i \mathrel{+}= 2$, $i \mathrel{+}= 100$), the number of times the inner statement executes is $\frac{N}{C}$.
+Coefficient Dropping: The function describing the execution count is $f(n) = \frac{N}{C}$. Because asymptotic analysis ignores constant coefficients, the fraction $\frac{1}{C}$ is dropped. The complexity strictly evaluates to $O(N)$, regardless of how large the constant increment or decrement is.
+
+Loops with Non-Linear State Dependencies
+Dependent Variables: Consider a loop where $i$ increments linearly by $1$, but the loop condition checks an external variable $P \leq N$. Inside the loop, $P$ is updated as $P = P + i$.
+Sequence Accumulation: At iteration $K$, the value of $P$ becomes the sum of the first $K$ natural numbers: $P = \frac{K(K+1)}{2}$.
+Bounding the Complexity: The loop terminates when $P > N$. Substituting the formula gives $\frac{K(K+1)}{2} > N$.
+Simplification: To find the upper bound, constants are dropped and lower-degree terms are ignored, reducing the inequality to $K^2 \approx N$. Solving for the number of iterations $K$ yields $K = \sqrt{N}$. The overall time complexity is $O(\sqrt{N})$.
+
+Conclusions
+To determine the time complexity of any loop, trace the state of the variables governing the termination condition at the $K^{th}$ iteration, express the execution count as a mathematical formula relative to the input size $N$, and ruthlessly drop all constants and lower-degree terms to extract the Big-O notation.
