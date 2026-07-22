@@ -1,0 +1,58 @@
+How to Find Time Complexity of ANY Algorithm (Step-by-Step Method) Part 3
+
+Core Premise
+This video provides a step-by-step mathematical methodology for deriving the Big-O time complexity of iterative algorithms, analyzing patterns in dependent nested loops, logarithmic step scaling, square-root bounds, sequential compositions, and nested logarithmic structures.
+
+Key Concepts
+Dependent Inner Loops: When inner loop execution depends on the current outer loop index $i$, total executions equal the summation of the index sequence, resulting in polynomial bounds like $O(n^2)$.
+Logarithmic Scaling ($O(\log n)$): Multiplying or dividing a loop counter by a constant factor $b$ at each step reduces iteration count to $k = \log_b n$.
+Non-Linear Termination ($O(\sqrt{n})$): Conditions evaluated via polynomial bounds (e.g., $i^2 < n$) bound loop execution to the corresponding root of the input size.
+Sequential Additivity: Independent consecutive loops sum their operational costs ($O(n) + O(n) = O(n)$); constant coefficients drop in asymptotic analysis.
+Composite Nesting: Nesting logarithmic operations produces compound time complexities such as $O(n \log n)$ or iterated logarithmic bounds like $O(\log \log n)$.
+
+Detailed Breakdown
+1. Dependent Inner Loop ($j < i$)
+In nested structures where the inner loop limit varies with the outer loop index $i$:
+  Outer Loop: $i$ runs from $0$ to $n$.
+  Inner Loop: $j$ runs from $0$ to $i-1$ (executes $i$ times).
+  Iteration Summation:
+    $$\text{Total Executions} = \sum_{i=0}^{n} i = 0 + 1 + 2 + \dots + n = \frac{n(n + 1)}{2}$$
+  Time Complexity: $O(n^2)$
+
+2. Logarithmic Loops (Multiplicative & Divisive Updates)
+Multiplicative Step ($i = i \times b$)
+  Initialization & Update: $i = 1$; at step $k$, $i = b^k$.
+  Termination Condition: $b^k \ge n \implies k = \log_b n$.
+  Time Complexity: $O(\log_b n)$
+Divisive Step ($i = i / b$)
+  Initialization & Update: $i = n$; at step $k$, $i = \frac{n}{b^k}$.
+  Termination Condition: $\frac{n}{b^k} \le 1 \implies b^k = n \implies k = \log_b n$.
+  Time Complexity: $O(\log_b n)$
+
+3. Square Root Loop Condition ($i \times i < n$)
+  Initialization & Update: $i = 0$; incremented linearly by $1$ ($i = i + 1$).
+  Termination Condition: Loop stops when $i^2 \ge n \implies i = \sqrt{n}$.
+  Time Complexity: $O(\sqrt{n})$
+
+4. Sequential Independent Loops
+  Structure: Two separate loops executing one after another, each running $n$ times.
+  Summation:
+    $$T(n) = O(n) + O(n) = O(2n) \implies O(n)$$
+  Takeaway: Constant factors are omitted in asymptotic Big-O classification.
+
+5. Double Logarithmic Complexity ($O(\log \log n)$)
+  Structure: An outer process computes a variable $p$ logarithmically relative to input $n$ ($p = O(\log n)$), while an inner loop operates logarithmically relative to $p$.
+  Derivation:
+    $$k = O(\log p) \quad \text{where } p = \log n \implies T(n) = O(\log (\log n))$$
+  Time Complexity: $O(\log \log n)$
+
+6. Combined Linear-Logarithmic Nesting ($O(n \log n)$)
+  Outer Loop: Runs linearly $n$ times.
+  Inner Loop: Runs logarithmically ($j = j \times 2$) up to $n$, completing $\log_2 n$ iterations per outer step.
+  Total Iterations: $n \times \log_2 n$.
+  Time Complexity: $O(n \log n)$
+
+Conclusions
+Set up an equation equating the value of the loop control variable at step $k$ to the boundary condition $n$, then solve for $k$ to find the exact iteration count.
+Multiplication/division of loop variables yields logarithmic complexity ($O(\log n)$), while exponentiation of loop bounds yields root complexity ($O(\sqrt{n})$).
+Combine nested complexities via multiplication ($O(f(n) \cdot g(n))$) and sequential complexities via addition, retaining only the dominant order of growth.
