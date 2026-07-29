@@ -1,1 +1,40 @@
 How to Find the Time Complexity of ANY While Loop (Step-by-Step Method)
+
+Core Premise
+A mathematical framework for proving the Big O time complexity of any while loop by algebraically mapping the counter variable's progression against its termination condition.
+
+Key Concepts
+Complexity is determined by how the loop variable mathematically approaches the termination condition, not the total lines of executed code.
+Constant addition/subtraction yields linear time: O(N).
+Constant multiplication/division yields logarithmic time: O(log N).
+Arithmetic progression (variable incrementing by an increasing step) yields square root time: $O(\sqrt{N})$.
+Algorithms with conditional early exits require defining both Best Case (e.g., $O(1)$) and Worst Case (e.g., $O(N)$) complexities.
+
+Detailed Breakdown
+Linear Time Operations
+Mechanism: Counter increments by a constant (e.g., i++).
+Algebraic Proof: The loop condition checks $N+1$ times, while the body runs $N$ times. Dropping the constants from the resulting $3N + 2$ operations yields $O(N)$.
+Equivalence: Mechanically identical to a standard for (int i = 0; i < n; i++) loop.
+
+Logarithmic Time Operations
+Mechanism: Counter scales multiplicatively (i = i * 2) or divisively (i = i / 2) by a constant factor.
+Algebraic Proof (Multiplicative): The counter sequence is $2^1, 2^2, \dots, 2^K$. Terminating when $2^K = N$, applying $\log_2$ gives $K = \log_2(N)$.
+Algebraic Proof (Divisive): The sequence shrinks as $N/2^K$. Terminating when $N/2^K = 1$ resolves to $2^K = N$, yielding $K = \log_2(N)$.
+Result: $O(\log N)$.
+
+Square Root Time Operations
+Mechanism: The step size itself increments per iteration (k = k + i; i++).
+Algebraic Proof: The variable k grows as the sum of the first $M$ natural numbers: $\frac{M(M+1)}{2}$. The loop terminates when this sum equals $N$. Discarding lower-degree terms simplifies this to $M^2 = N$, which isolates to $M = \sqrt{N}$.
+Result: $O(\sqrt{N})$.
+
+Subtraction-Based Operations
+Mechanism: Two variables reduce each other via subtraction (m = m - n or n = n - m).
+Algebraic Proof: In the worst-case scenario where one integer is significantly larger than a small constant (e.g., $M=8, N=2$), executions scale linearly with the relative magnitude of the inputs.
+Result: $O(N)$.
+
+Asymptotic Boundaries (Best vs. Worst Case)
+Mechanism: Algorithms bypassing loops via conditional statements (if (n < 5) return;).
+Result: Hitting the early exit condition results in $O(1)$ best-case time, while bypassing it and executing the primary loop dictates the worst-case time.
+
+Conclusions
+Time complexity should be derived algebraically by evaluating loop termination math, not memorized from patterns. Establishing this analytical proof foundation is a hard prerequisite before designing or evaluating complex data structures.
